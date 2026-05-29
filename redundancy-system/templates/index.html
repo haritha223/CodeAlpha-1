@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Data Redundancy Removal</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Student Data Redundancy Removal System</h1>
+        <p>Enter student details — duplicate roll numbers are rejected.</p>
+      </header>
+
+      <section class="form-section">
+        <form id="studentForm" method="post" action="/add" onsubmit="return validateForm()">
+          <div class="row">
+            <label for="name">Student Name</label>
+            <input id="name" name="name" type="text" placeholder="Haritha" />
+          </div>
+          <div class="row">
+            <label for="roll">Roll Number</label>
+            <input id="roll" name="roll" type="text" placeholder="101" />
+          </div>
+          <div class="row">
+            <label for="department">Department</label>
+            <input id="department" name="department" type="text" placeholder="Computer Science" />
+          </div>
+          <div class="actions">
+            <button type="submit">Add Student</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="messages">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="msg {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+      </section>
+
+      <section class="table-section">
+        <h2>Stored Students</h2>
+        {% if students and students|length > 0 %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll Number</th>
+                <th>Department</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for s in students %}
+              <tr>
+                <td>{{ s.id }}</td>
+                <td>{{ s.name }}</td>
+                <td>{{ s.roll_number }}</td>
+                <td>{{ s.department }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <p class="empty">No student records yet.</p>
+        {% endif %}
+      </section>
+    </div>
+
+    <script>
+      function validateForm() {
+        const name = document.getElementById('name').value.trim();
+        const roll = document.getElementById('roll').value.trim();
+        const dept = document.getElementById('department').value.trim();
+        if (!name || !roll || !dept) {
+          alert('Please fill all fields.');
+          return false;
+        }
+        // Optional: ensure roll is alphanumeric
+        if (!/^\w+$/.test(roll)) {
+          alert('Roll number should be alphanumeric without spaces.');
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </body>
+</html>
